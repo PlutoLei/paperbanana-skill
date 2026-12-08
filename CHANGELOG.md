@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Backend compatibility (maintained fork synced to upstream v0.3.0, 2026-12-08)
+- Documented the fork's native Vertex AI route (Application Default Credentials, no API key) for both Gemini roles, with the configuration used in the 2026-12-08 smoke test.
+- Added `polish` (guided edit of an existing figure) and `generate --image` (sketch-guided generation) to the figure skill's command choices and examples; edits keep the rule that unsupported providers are explained rather than silently replaced by regeneration. Noted that `--num-candidates` multiplies image cost.
+- A critique with `reviewed: false`, an `UNREVIEWED` summary, or no score and no suggestions is treated as unreviewed. Older backends printed "publication-ready" for a failed review; the fork now marks it explicitly.
+- Troubleshooting covers multi-minute stalls: the fork abandons a stalled Google request after 300 s and retries it on a fresh connection.
+
 ### Reliability and distribution
 - Added a self-contained deck skill entrypoint, the missing style/outline references, and installation checks that build from outside the repository. Figure and deck instructions preserve saved providers, partial results and explicit edit scope.
 - Updated the editable Critic adapter for the asynchronous public backend interface, explicit provider configuration and separate `reviewed`, `needs-revision` and `unreviewed` outcomes. Added offline integration coverage against a pinned backend checkout.
