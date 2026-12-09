@@ -26,7 +26,7 @@ Guided edits (`polish`) send the original image to the image provider. Gemini im
 
 ## Image 2.5 preview
 
-The Image 2.5 adapter is a separate feature branch, **not part of the v4.5 release**:
+The Image 2.5 adapter is a separate feature branch, **not part of the v4.6 release**:
 
 - [Skill branch and routing guide](https://github.com/PlutoLei/paperbanana-skill/blob/codex/image25-adapter/references/image-routing.md)
 - [Optional Python backend branch](https://github.com/PlutoLei/paperbanana/tree/codex/image25-adapter)
@@ -50,4 +50,4 @@ Claude Code 和 Codex 是承载技能的运行环境；Gemini、OpenAI 等提供
 
 CLI 的图像提供商名称带 `_imagen` 后缀，例如 `google_imagen`、`openai_imagen`；VLM 的名称则是 `gemini`、`openai` 等。具体命令仍以当前后端的帮助信息为准。
 
-Image 2.5 与 Codex 原生路由属于上方链接中的预览分支，目前不包含在 v4.5 正式版。该分支允许未绑定后端的新 Codex 请求使用原生工具；需要精确模型、尺寸、质量或遮罩控制时，使用 API 后端。原生工具未报告模型名称时，不能自行标注为 Flare 或 Sunburst。
+Image 2.5 与 Codex 原生路由属于上方链接中的预览分支，目前不包含在 v4.6 正式版。该分支允许未绑定后端的新 Codex 请求使用原生工具；需要精确模型、尺寸、质量或遮罩控制时，使用 API 后端。原生工具未报告模型名称时，不能自行标注为 Flare 或 Sunburst。

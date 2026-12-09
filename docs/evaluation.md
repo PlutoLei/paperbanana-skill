@@ -25,7 +25,7 @@ When comparing skill instructions, freeze both versions and the task cases, then
 
 ## Image 2.5 smoke tests
 
-The [2026-09-09 report](https://github.com/PlutoLei/paperbanana-skill/blob/codex/image25-adapter/docs/image25-live-smoke.md) belongs to the **preview branch**, not the current v4.5 release. It records eight successful OpenAI image requests, native Codex generation/editing, the existing Gemini/Vertex route and one Critic call.
+The [2026-09-09 report](https://github.com/PlutoLei/paperbanana-skill/blob/codex/image25-adapter/docs/image25-live-smoke.md) belongs to the **preview branch**, not the current v4.6 release. It records eight successful OpenAI image requests, native Codex generation/editing, the existing Gemini/Vertex route and one Critic call.
 
 The report preserves initial masked-edit and text errors alongside prompt refinements. Outside-mask pixels were not identical; multiple references needed explicit text/script constraints. The full 24-case × 4-profile benchmark remains unrun, and billing cost is unknown. A single Critic score does not apply to the other images.
 

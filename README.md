@@ -29,32 +29,47 @@ Turn a methods description into a scientific figure, build a consistent image de
 | Output | What you need |
 | --- | --- |
 | **Scientific figure** | `paperbanana` + the [Python backend](docs/getting-started.md#python-backend), with image and review providers configured |
-| **Image slide deck** | `paperbanana-slide-deck` + the same backend; full-slide artwork is delivered as images |
+| **Image slide deck** | `paperbanana-slide-deck` + the same backend, and Bun for PPTX assembly; full-slide artwork is delivered as images |
 | **Editable PowerPoint** | `paperbanana-slide-deck` + Bun; [build the included example](examples/editable-demo/research-brief/README.md) locally, with no image API call |
 
 ### 2. Install for your agent
 
-**Codex** — install the figure skill from its complete bundle:
+**Codex** — install each skill you need from its complete bundle:
 
 ```bash
+# Scientific figures
 npx skills add https://github.com/PlutoLei/paperbanana-skill/tree/master/plugins/paperbanana/skills/paperbanana -a codex
+
+# Image slide decks and editable PPTX
+npx skills add https://github.com/PlutoLei/paperbanana-skill/tree/master/plugins/paperbanana-slide-deck -a codex
 ```
 
-For either deck mode, use the separate [deck skill installation](docs/getting-started.md#codex). Installing a skill does not install Bun, configure image access or install the Python backend.
-
-**Claude Code** — add the marketplace, then choose the [figure or deck plugin](docs/getting-started.md#claude-code):
+**Claude Code** — add the marketplace, then install the plugins you need:
 
 ```bash
 claude plugin marketplace add PlutoLei/paperbanana-skill
+claude plugin install paperbanana@paperbanana-skills
+claude plugin install paperbanana-slide-deck@paperbanana-skills --scope project
 ```
 
-### 3. Describe the task
+Reload skills after installation. [Installation details →](docs/getting-started.md#install-for-your-runtime)
+
+### 3. Prepare the runtime
+
+Installing a skill does not install its runtime or configure model access.
+
+- **Figures and image slides** need the [Python backend](docs/getting-started.md#python-backend) with an image provider and a review provider. Existing Gemini / Vertex configurations can be kept.
+- **Editable PowerPoint and PPTX assembly** need [Bun](https://bun.sh). The included examples build locally without an image API call.
+
+The maintained Python backend defaults to Nano Banana 3 (`gemini-nano-banana-3`) as of 2026-12-09, unless overridden. Vertex AI uses ADC instead of a Developer API key and requires an authorized Google Cloud project. `polish` supports guided edits with image-input-capable providers. Check your installed backend's `--help` for available options. [Provider setup →](docs/providers.md)
+
+### 4. Describe the task
 
 > Use paperbanana with Gemini to draw a four-layer CNN with batch normalization. Label the input, convolution blocks and classifier; return the image and its review status.
 
 For an editable deck, specify **native editable PPTX objects**. For image slides, specify **image mode**. Keep your preferred provider explicit. [Starter prompts →](docs/prompts.md)
 
-Existing Gemini / Vertex users can keep their configuration. **Preview only:** Codex native image routing and Image 2.5 controls remain on [`codex/image25-adapter`](https://github.com/PlutoLei/paperbanana-skill/tree/codex/image25-adapter), outside the current v4.5 release. [Provider roles and preview setup →](docs/providers.md)
+**First success:** a figure returned with its review status, or the [example PPTX](examples/editable-demo/research-brief/research-brief.pptx) opened in PowerPoint with a heading, a table cell and the chart's **Edit Data** changed directly.
 
 ## Selected examples
 
@@ -66,6 +81,9 @@ Existing Gemini / Vertex users can keep their configuration. **Preview only:** C
 <tr>
 <td width="50%" valign="top"><strong>Editable research brief</strong><br/><a href="examples/editable-demo/research-brief/README.md"><img src="examples/previews/research-brief-02.webp" width="400" alt="Native PowerPoint chart and table with clearly labeled synthetic values"/></a><br/>3 slides · Synthetic data · <a href="examples/editable-demo/research-brief/research-brief.pptx">Download PPTX</a> · <a href="examples/editable-demo/research-brief/slide-spec.json">Source spec</a></td>
 <td width="50%" valign="top"><strong>Minimal editable example</strong><br/><a href="examples/editable-demo/README.md"><img src="examples/previews/editable-demo.webp" width="400" alt="Single-slide PowerPoint demonstration containing editable text, shapes, table and chart"/></a><br/>1 slide · <a href="examples/editable-demo/editable-demo.pptx">Download PPTX</a> · <a href="examples/editable-demo/slide-spec.json">Source spec</a></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong>Current backend example</strong><br/><a href="examples/current-backend/README.md"><img src="examples/previews/contrastive_pretraining.webp" width="820" alt="Contrastive image-text pretraining: two encoders, a similarity matrix and a zero-shot inference panel"/></a><br/>Generated 2026-12-09 with the backend defaults (Nano Banana 3) · Four Critic rounds; two errors were found by inspection, not by the Critic · <a href="examples/current-backend/README.md">Inputs and review record</a></td>
 </tr>
 </table>
 
@@ -98,7 +116,7 @@ Image outputs can contain text or diagram errors. If review fails, describe the 
 | [Evaluation](docs/evaluation.md) | Evidence, quality checks and limitations |
 | [Changelog](CHANGELOG.md) · [Releases](https://github.com/PlutoLei/paperbanana-skill/releases) | Version history |
 
-Current release components: marketplace **4.5.0**, `paperbanana` **4.4.0**, `paperbanana-slide-deck` **1.3.0**. These are separate component versions.
+Current release components: marketplace **4.6.0**, `paperbanana` **4.5.0**, `paperbanana-slide-deck` **1.4.0**. These are separate component versions.
 
 ## Contributing and attribution
 

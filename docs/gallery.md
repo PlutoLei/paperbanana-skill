@@ -6,6 +6,14 @@ These are the repository’s archived outputs, preserved without content edits. 
 
 本页保留历史产出，模型标注来自原 README，不代表已找回 API 响应。历史提示词、完整生成配置与独立科学审查记录并不齐全；医学图像、数值和科学结论不能直接用作研究证据。点击预览可打开未修改的原图。新编写的起步提示词见上方链接。
 
+## Current backend / 当前后端
+
+### Contrastive image-text pretraining / 图文对比预训练
+
+[![Contrastive image-text pretraining / 图文对比预训练](../examples/previews/contrastive_pretraining.webp)](../examples/current-backend/README.md)
+
+Generated 2026-12-09 with the maintained backend's defaults (Nano Banana 3, Critic review). Inputs, commands, four review rounds and the errors found by inspection are recorded with the example. 2026-12-09 用维护版后端默认配置生成；输入、命令、四轮评审及人工发现的错误随示例记录。
+
 ## Academic figures / 学术插图
 
 ### TextMamba3D architecture / 架构图

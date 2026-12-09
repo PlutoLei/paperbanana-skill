@@ -29,32 +29,47 @@
 | 产出 | 所需环境 |
 | --- | --- |
 | **科研图** | `paperbanana` + [Python 后端](docs/getting-started.md#python-后端)，配置生图和评审提供商 |
-| **图片式幻灯片** | `paperbanana-slide-deck` + 同一后端；每页作为完整图片交付 |
+| **图片式幻灯片** | `paperbanana-slide-deck` + 同一后端，打包 PPTX 另需 Bun；每页作为完整图片交付 |
 | **可编辑 PowerPoint** | `paperbanana-slide-deck` + Bun；可直接[构建随附示例](examples/editable-demo/research-brief/README.md#中文说明)，不调用生图 API |
 
 ### 2. 按运行环境安装
 
-**Codex**：从完整目录安装插图技能。
+**Codex**：按需从完整目录安装技能。
 
 ```bash
+# 科研图
 npx skills add https://github.com/PlutoLei/paperbanana-skill/tree/master/plugins/paperbanana/skills/paperbanana -a codex
+
+# 图片式幻灯片与可编辑 PPTX
+npx skills add https://github.com/PlutoLei/paperbanana-skill/tree/master/plugins/paperbanana-slide-deck -a codex
 ```
 
-制作任一种幻灯片时，另外安装[演示技能](docs/getting-started.md#codex)。安装技能不会自动安装 Bun、配置生图访问或安装 Python 后端。
-
-**Claude Code**：添加市场后，选择所需的[插图或演示插件](docs/getting-started.md#claude-code)。
+**Claude Code**：添加市场后，安装所需插件。
 
 ```bash
 claude plugin marketplace add PlutoLei/paperbanana-skill
+claude plugin install paperbanana@paperbanana-skills
+claude plugin install paperbanana-slide-deck@paperbanana-skills --scope project
 ```
 
-### 3. 描述任务
+安装后刷新技能列表。[安装细节 →](docs/getting-started.md#中文说明)
+
+### 3. 准备运行环境
+
+安装技能不会安装运行环境，也不会配置模型访问。
+
+- **科研图和图片式幻灯片**需要 [Python 后端](docs/getting-started.md#python-后端)，并配置生图与评审提供商。已有 Gemini / Vertex 配置可以继续使用。
+- **可编辑 PowerPoint 和 PPTX 打包**需要 [Bun](https://bun.sh)。随附示例在本地构建，不调用生图 API。
+
+维护版 Python 后端自 2026-12-09 起，在未显式覆盖模型时默认使用 Nano Banana 3（`gemini-nano-banana-3`）。后端支持通过 Vertex AI 与 ADC 认证，无需 Developer API key；配置仍需具备权限的 Google Cloud 项目。`polish` 可基于原图进行引导编辑，需要支持图片输入的生图模型。具体可用功能以已安装后端的 `--help` 为准。[提供商设置 →](docs/providers.md#中文说明)
+
+### 4. 描述任务
 
 > 用 paperbanana 和 Gemini 画一个带批量归一化的四层 CNN，标清输入、卷积模块和分类器，返回图片及其评审状态。
 
 需要修改 PowerPoint 中的文字、表格和图表时，明确要求**原生可编辑 PPTX**；需要整页生成图时，明确选择**图片模式**。已有提供商偏好时，请直接写明。[更多起步提示词 →](docs/prompts.md)
 
-已有 Gemini / Vertex 配置可以继续使用。**预览功能：** Codex 原生生图路由与 Image 2.5 控制仍位于 [`codex/image25-adapter`](https://github.com/PlutoLei/paperbanana-skill/tree/codex/image25-adapter)，尚未进入当前 v4.5 正式版。[提供商分工与预览说明 →](docs/providers.md#中文说明)
+**第一次成功的标志**：拿到一张附带评审状态的图；或者用 PowerPoint 打开[示例 PPTX](examples/editable-demo/research-brief/research-brief.pptx)，直接改掉一个标题、一个表格单元格，并通过图表的“编辑数据”修改数值。
 
 ## 精选案例
 
@@ -66,6 +81,9 @@ claude plugin marketplace add PlutoLei/paperbanana-skill
 <tr>
 <td width="50%" valign="top"><strong>可编辑研究汇报</strong><br/><a href="examples/editable-demo/research-brief/README.md"><img src="examples/previews/research-brief-02.webp" width="400" alt="含明确标注的合成数据的原生 PowerPoint 图表和表格"/></a><br/>3 页 · 合成数据 · <a href="examples/editable-demo/research-brief/research-brief.pptx">下载 PPTX</a> · <a href="examples/editable-demo/research-brief/slide-spec.json">源文件</a></td>
 <td width="50%" valign="top"><strong>最小可编辑示例</strong><br/><a href="examples/editable-demo/README.md"><img src="examples/previews/editable-demo.webp" width="400" alt="包含原生文本、形状、表格和图表的单页 PowerPoint 示例"/></a><br/>1 页 · <a href="examples/editable-demo/editable-demo.pptx">下载 PPTX</a> · <a href="examples/editable-demo/slide-spec.json">源文件</a></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong>当前后端示例</strong><br/><a href="examples/current-backend/README.md"><img src="examples/previews/contrastive_pretraining.webp" width="820" alt="Contrastive image-text pretraining: two encoders, a similarity matrix and a zero-shot inference panel"/></a><br/>2026-12-09 用后端默认配置（Nano Banana 3）生成 · 经四轮 Critic 评审，其中两处错误靠人工检查发现 · <a href="examples/current-backend/README.md#中文说明">输入与评审记录</a></td>
 </tr>
 </table>
 
@@ -98,7 +116,7 @@ CI 检查技能文件、插件清单和 PPTX 渲染器。[可编辑研究汇报]
 | [评测说明](docs/evaluation.md#中文说明) | 证据、质量检查及局限 |
 | [更新日志](CHANGELOG.md) · [正式版本](https://github.com/PlutoLei/paperbanana-skill/releases) | 查询版本变化 |
 
-当前正式版组件：技能市场 **4.5.0**、`paperbanana` 插件 **4.4.0**、`paperbanana-slide-deck` 插件 **1.3.0**。三者分别维护版本号。
+当前正式版组件：技能市场 **4.6.0**、`paperbanana` 插件 **4.5.0**、`paperbanana-slide-deck` 插件 **1.4.0**。三者分别维护版本号。
 
 ## 贡献与致谢
 

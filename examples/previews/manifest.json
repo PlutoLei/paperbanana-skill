@@ -168,6 +168,14 @@
       "source_bytes": 12225801,
       "preview_bytes": 55618,
       "source_sha256": "7014ba0b5956e69065dc2e4891e036eb09349eab48bfc4d248fd759b6d281e0f"
+    },
+    {
+      "source": "examples/current-backend/contrastive_pretraining.webp",
+      "preview": "examples/previews/contrastive_pretraining.webp",
+      "source_bytes": 197232,
+      "preview_bytes": 52922,
+      "source_sha256": "6840f6270c33d966e88b2f75e16830ff26115e180c6feeaddc6ff5afc1b9c56c",
+      "note": "New 2026-12-09 example; preview made with sips -Z 1200 and cwebp -q 86 from the pipeline PNG. See examples/current-backend/README.md."
     }
   ]
 }
