@@ -18,7 +18,11 @@ For CLI image-provider flags, use the factory names `google_imagen`, `openai_ima
 
 An explicit provider choice remains part of the task. Keep saved model/provider choices and their API-key or Vertex configuration; do not reinterpret a Gemini request as an OpenAI request because Codex is the host.
 
-The released skills use the configured Python pipeline or their documented provider integrations. Existing Vertex users need a backend that already supports Vertex authentication; this repository's documentation does not migrate that configuration. Pick currently available model IDs from your deployed backend rather than copying old model names from a screenshot.
+The released skills use the configured Python pipeline or their documented provider integrations. Pick currently available model IDs from your deployed backend rather than copying old model names from a screenshot.
+
+The maintained fork (2026-12-08 and later) routes both Gemini roles through Vertex AI with Application Default Credentials when `GOOGLE_GENAI_USE_VERTEXAI=true` and `GOOGLE_CLOUD_PROJECT` are set; `GOOGLE_CLOUD_LOCATION` selects the region (for example `global`). That route needs no Developer API key. Run `gcloud auth application-default login` once on the machine, outside the agent conversation. Older checkouts need an update first; this repository does not change your configuration. A smoke test on 2026-12-08 used `gemini-3-pro-image` for images and `gemini-3.1-flash-lite` for planning/review through `global`.
+
+Guided edits (`polish`) send the original image to the image provider. Gemini image models accept it; Imagen-only models reject the request rather than silently generating a new figure.
 
 ## Image 2.5 preview
 
@@ -38,7 +42,11 @@ Keep the skill and core feature versions aligned when evaluating the preview. Us
 
 Claude Code 和 Codex 是承载技能的运行环境；Gemini、OpenAI 等提供具体模型能力。生图模型与规划、评审所用的 VLM 可以不同，因此“支持某个 VLM”不能直接写成“可以用它生图”。
 
-已有 Gemini 或 Vertex 任务继续使用原后端、模型和认证配置。尤其不要因为任务运行在 Codex 中，就把它改送 OpenAI。Vertex 是否可用取决于已安装后端的支持情况；文档整理不迁移认证，也不替旧版本补装适配。
+已有 Gemini 或 Vertex 任务继续使用原后端、模型和认证配置。尤其不要因为任务运行在 Codex 中，就把它改送 OpenAI。
+
+维护版后端（2026-12-08 及以后）可以直接走 Vertex AI：设置 `GOOGLE_GENAI_USE_VERTEXAI=true` 和 `GOOGLE_CLOUD_PROJECT`，用 `GOOGLE_CLOUD_LOCATION` 指定区域（如 `global`），并在本机运行一次 `gcloud auth application-default login`。这条路径不需要 Developer API key。旧版本需要先更新；本仓库不会改动你的配置。2026-12-08 的冒烟测试经 `global` 使用 `gemini-3-pro-image` 生图、`gemini-3.1-flash-lite` 做规划与评审。
+
+`polish` 会把原图发给生图模型做引导编辑。Gemini 生图模型支持；纯 Imagen 模型会直接拒绝，不会悄悄改成重新生成。
 
 CLI 的图像提供商名称带 `_imagen` 后缀，例如 `google_imagen`、`openai_imagen`；VLM 的名称则是 `gemini`、`openai` 等。具体命令仍以当前后端的帮助信息为准。
 

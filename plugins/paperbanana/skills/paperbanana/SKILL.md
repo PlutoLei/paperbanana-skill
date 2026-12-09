@@ -1,7 +1,7 @@
 ---
 name: paperbanana
 description: Generate and revise academic figures, data plots, or image slides through a configured PaperBanana backend; inspect their automated review status. Use for PaperBanana requests and academic image generation, not general presentation editing or code-only plotting.
-argument-hint: "[generate|plot|slide|slide-batch|evaluate|data|setup] [description or file path]"
+argument-hint: "[generate|plot|polish|slide|slide-batch|evaluate|data|setup] [description or file path]"
 ---
 
 # PaperBanana
@@ -29,7 +29,8 @@ the separately installed `paperbanana-slide-deck` skill when available.
 
 | Intent | Command | Required material |
 | --- | --- | --- |
-| Method, architecture or workflow figure | `generate` | Source text/PDF and communicative intent |
+| Method, architecture or workflow figure | `generate` | Source text/PDF and communicative intent; optional sketch or prior figure |
+| Improve an existing figure image | `polish` | The image; an image provider that supports guided edits |
 | Statistical plot | `plot` | Actual CSV/JSON data and plot intent |
 | One image slide | `slide` | Slide prompt |
 | Several image slides | `slide-batch` | Prompt directory |
@@ -58,8 +59,12 @@ Image-provider flags use factory names such as `google_imagen`, `openai_imagen`,
   a provider comparison, a large dataset download or an unbounded retry loop to
   a request that did not authorize it. Reuse existing authorization within scope.
 - For edits, identify the exact prior run/image and reference files first. Use
-  that command's supported continuation/edit mechanism. If the backend lacks
-  reference editing, explain the limitation before substituting regeneration.
+  that command's supported continuation/edit mechanism: continue a known run, or
+  `polish` a standalone image where the backend has it. Polish edits the supplied
+  image only with a provider that accepts input images (Gemini image models do;
+  Imagen-only models do not). Where `generate --image` exists, a sketch or prior
+  figure guides a new run without being edited. If no edit path applies, explain
+  the limitation before substituting regeneration.
 - For a single changed slide, regenerate that slide and reassemble the deck;
   preserve unrelated pages and source prompts. A failed batch does not authorize
   discarding successful pages or regenerating the entire deck.
@@ -73,6 +78,7 @@ Image-provider flags use factory names such as `google_imagen`, `openai_imagen`,
 | Timeout with uncertain generation outcome | Inspect the run and existing output before retrying, to avoid duplicate work/charges |
 | Requested provider unavailable | Keep the selection; present a concrete alternative only if a new choice is needed |
 | Critic timeout, malformed output or unavailable review | Preserve the image and mark it `UNREVIEWED`; never treat missing feedback as acceptance |
+| Critique with `reviewed: false`, a summary starting `UNREVIEWED`, or no score and no suggestions | Treat as `UNREVIEWED`; older backends printed "publication-ready" for a failed review |
 | Partial batch | List successful/missing pages and resume only the missing or requested pages using supported commands |
 
 Do not switch providers merely because a fallback credential exists. A retry or

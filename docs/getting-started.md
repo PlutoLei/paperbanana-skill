@@ -54,7 +54,7 @@ python -m paperbanana.cli --help
 python -m paperbanana.cli setup
 ```
 
-On Windows, activate `.venv\Scripts\Activate.ps1` in PowerShell instead. Configure credentials through your own environment/setup process; never include them in prompts or issues. Gemini users can keep their existing Google configuration. Vertex users should retain their Vertex-capable backend and authentication settings; installing this skill does not add Vertex support to an older backend.
+On Windows, activate `.venv\Scripts\Activate.ps1` in PowerShell instead. Configure credentials through your own environment/setup process; never include them in prompts or issues. Gemini users can keep their existing Google configuration. The maintained fork can also use Vertex AI with Application Default Credentials instead of an API key; see [Vertex setup](providers.md#keep-existing-gemini-and-vertex-workflows). Installing this skill does not add Vertex support to an older backend checkout.
 
 For OpenAI image generation, install the backend's OpenAI extra with `python -m pip install -e '.[openai]'`, configure your OpenAI access, and retain a suitable VLM provider for pipeline planning/review. See [provider roles](providers.md). Check the chosen checkout's `--help`; features can differ between the maintained fork, upstream and PyPI versions.
 
@@ -92,7 +92,7 @@ Other runtimes use their own skill directory. This example does not install a Cl
 
 插图和图片式幻灯片流水线使用[维护版 Python 仓库](https://github.com/PlutoLei/paperbanana)。首次使用可按本页上半部分创建虚拟环境、安装所选提供商的依赖并运行 `setup`。已有环境可继续使用，不必为了改版重新克隆或迁移配置。
 
-使用 Gemini 时保留现有 Google 认证方式；使用 Vertex 时，继续使用已支持 Vertex 的后端版本和配置。技能安装本身不会给旧后端补上 Vertex 接口。OpenAI 生图需要对应依赖和访问配置，流水线的规划、评审还需要可用的 VLM。
+使用 Gemini 时保留现有 Google 认证方式；维护版后端也可以改走 Vertex AI（ADC 认证，无需 API key），设置方法见[提供商说明](providers.md#中文说明)。技能安装本身不会给旧版后端补上 Vertex 接口。OpenAI 生图需要对应依赖和访问配置，流水线的规划、评审还需要可用的 VLM。
 
 只构建原生可编辑 PPTX 时，可以直接运行仓库内的[三页研究汇报示例](../examples/editable-demo/research-brief/README.md#中文说明)或[单页对象示例](../examples/editable-demo/README.md#中文说明)。渲染需要 Bun，无需 Python 生图后端或图片 API 密钥。
 
