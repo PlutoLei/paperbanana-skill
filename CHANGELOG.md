@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [4.6.0] - 2026-12-09
+
+Components: marketplace 4.6.0, `paperbanana` 4.5.0, `paperbanana-slide-deck` 1.4.0.
+
+### Upgrade notes
+- Editable-deck previews rendered with an older version must be regenerated with `render-previews.py` before Critic review; stale or v1 manifests produce `unreviewed`.
+- The maintained Python backend now defaults to Nano Banana 3 (`gemini-nano-banana-3`) unless a model is set explicitly. Saved model choices are unchanged.
+
+### Homepage
+- Quick start now lists both Codex install commands and the Claude Code plugin install commands, adds a runtime-preparation step (Python backend, providers, Bun) and a concrete first-success check. The Image 2.5 preview note moved from Quick start to the provider guide.
+- Added a current-backend example generated through the full pipeline with its input, command, backend commit, model and review status.
+
 ### Backend compatibility (maintained fork synced to upstream v0.3.0, 2026-12-08)
 - Documented the fork's native Vertex AI route (Application Default Credentials, no API key) for both Gemini roles, with the configuration used in the 2026-12-08 smoke test.
 - Added `polish` (guided edit of an existing figure) and `generate --image` (sketch-guided generation) to the figure skill's command choices and examples; edits keep the rule that unsupported providers are explained rather than silently replaced by regeneration. Noted that `--num-candidates` multiplies image cost.
@@ -12,7 +24,7 @@
 - Added a self-contained deck skill entrypoint, the missing style/outline references, and installation checks that build from outside the repository. Figure and deck instructions preserve saved providers, partial results and explicit edit scope.
 - Updated the editable Critic adapter for the asynchronous public backend interface, explicit provider configuration and separate `reviewed`, `needs-revision` and `unreviewed` outcomes. Added offline integration coverage against a pinned backend checkout.
 - Added local preview rendering and a manifest that connects review inputs to their source and generated files. Failed or stale review inputs must be rebuilt before model review.
-- Added YAML/frontmatter, manifest, local-reference and distribution validation to CI. No plugin version has been bumped for these unreleased changes.
+- Added YAML/frontmatter, manifest, local-reference and distribution validation to CI.
 
 ### Documentation
 - Reorganized both homepages around quick start, selected outputs and task-based documentation; reduced the top-level badges to Release, CI and License.
